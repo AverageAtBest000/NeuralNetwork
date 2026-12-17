@@ -1,12 +1,10 @@
-mod layer;
-mod matrix;
-mod activation;
-mod network;
+mod operations;
+mod model;
 
-use crate::layer::Layer;
-use crate::matrix::Matrix;
-use crate::activation::sigmoid;
-use crate::network::Network;
+use crate::model::Layer;
+use crate::operations::Matrix;
+use crate::operations::sigmoid;
+use crate::model::Network;
 
 fn main() {
     let input = Matrix::from_vector(2, 1, vec![2.0, 3.0]);

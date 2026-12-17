@@ -1,6 +1,5 @@
-use crate::layer;
-use crate::activation::sigmoid;
-use crate::matrix::Matrix;
+use crate::operations::activation::sigmoid;
+use crate::operations::matrix::Matrix;
 
 pub struct Layer {
     weights: Matrix,

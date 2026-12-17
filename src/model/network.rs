@@ -1,7 +1,5 @@
-use crate::network;
-
-use crate::layer::Layer;
-use crate::matrix::Matrix;
+use crate::model::layer::Layer;
+use crate::operations::matrix::Matrix;
 
 
  pub struct Network{
