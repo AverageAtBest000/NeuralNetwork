@@ -22,7 +22,7 @@ cargo run
 ```
 
 # File tree
-```text
+```
 ├── Cargo.lock
 ├── Cargo.toml
 ├── LICENSE
@@ -32,7 +32,9 @@ cargo run
     ├── model
     │   ├── layer.rs
     │   └── network.rs
-    └── operations
-        ├── activation.rs
-        └── matrix.rs
+    ├── model.rs
+    ├── operations
+    │   ├── activation.rs
+    │   └── matrix.rs
+    └── operations.rs
 ```
