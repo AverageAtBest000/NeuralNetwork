@@ -1,5 +1,11 @@
 # NeuralNetwork
 
+![Language](https://img.shields.io/badge/language-Rust-orange?logo=rust)
+![Edition](https://img.shields.io/badge/edition-2024-informational)
+![Build](https://img.shields.io/badge/build-Cargo-brown?logo=rust)
+![Dependencies](https://img.shields.io/badge/dependencies-none-brightgreen)
+![License](https://img.shields.io/badge/license-GPL--3.0-green)
+
 A no dependencies neural network written in rust. This project will ultimately be deployed to implement basic obstacle avoidance on a small robot with differential drive.
 # Getting started 
 
@@ -12,7 +18,7 @@ cd NeuralNetwork
 
 Then, in order to run the current network, run:
 ```bash
-cago run
+cargo run
 ```
 
 # File Tree
@@ -28,9 +34,3 @@ cago run
     ├── matrix.rs
     └── network.rs
 ```
-
-```
-
-
-
-
