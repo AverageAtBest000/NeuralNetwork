@@ -21,16 +21,20 @@ Then, in order to run the current network, run:
 cargo run
 ```
 
-# File Tree
+# File tree
+```text
 ```text
 ├── Cargo.lock
 ├── Cargo.toml
 ├── LICENSE
 ├── README.md
 └── src
-    ├── activation.rs
-    ├── layer.rs
     ├── main.rs
-    ├── matrix.rs
-    └── network.rs
+    ├── model
+    │   ├── layer.rs
+    │   └── network.rs
+    └── operations
+        ├── activation.rs
+        └── matrix.rs
+
 ```
