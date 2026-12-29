@@ -1,4 +1,4 @@
-use crate::model::layer::Layer;
+use crate::model::layer::{self, Layer};
 use crate::operations::matrix::Matrix;
 
 pub struct Network {
@@ -15,14 +15,14 @@ impl Network {
         input_layer: Matrix,
         pairs: &mut Vec<(Matrix, Matrix)>,
     ) -> Matrix {
-        let mut layer_out = self.layers[0].forward(&input_layer);
-
-        for layer in 1..self.layers.len() {
-            let input = layer_out.clone();
-            layer_out = self.layers[layer].forward(&layer_out);
-            pairs.push((input, layer_out.clone()));
+        pairs.clear();
+        let mut inl = input_layer;
+        for layer in &self.layers {
+            let out = layer.forward(&inl);
+            pairs.push((inl, out.clone()));
+            inl = out;
         }
 
-        layer_out
+        inl
     }
 }
