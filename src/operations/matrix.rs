@@ -1,5 +1,6 @@
 use crate::operations::random::Rand;
 
+#[derive(Clone)]
 pub struct Matrix {
     cols: usize,
     rows: usize,
