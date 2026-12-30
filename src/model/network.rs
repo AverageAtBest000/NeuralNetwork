@@ -3,7 +3,7 @@ use crate::operations::matrix::Matrix;
 use crate::operations::sigmoid_derrivative;
 
 pub struct Network {
-    layers: Vec<Layer>,
+    pub layers: Vec<Layer>,
 }
 
 impl Network {
@@ -28,8 +28,8 @@ impl Network {
     }
 
     pub fn backward_propate(
+        &mut self,
         pairs: &mut Vec<(Matrix, Matrix)>,
-        weights: &mut Vec<Layer>,
         answers: &Matrix,
         out: &Matrix,
         epsilon: f64,
@@ -39,14 +39,13 @@ impl Network {
             let pair = pairs[i].clone();
             let da_dz = pair.1.map(sigmoid_derrivative);
 
-            let weights_transposed = &weights[i].weights;
-            let dc_da = last_dc_da.hadamard(&da_dz).multiply(weights_transposed);
-            let dc_dz = dc_da.hadamard(&da_dz);
+            let dc_dz = da_dz.hadamard(&last_dc_da);
+            let dc_dw = dc_dz.multiply(&Matrix::transpose_2(&pair.0));
 
-            let transposed = Matrix::transpose_2(&pair.0);
-            let dc_dw = dc_dz.multiply(&transposed);
+            last_dc_da = Matrix::transpose_2(&self.layers[i].weights).multiply(&dc_dz);
 
-            last_dc_da = dc_da;
+            self.layers[i].weights = self.layers[i].weights.subtract(&dc_dw.mult_scalar(epsilon));
+            self.layers[i].biases = self.layers[i].biases.subtract(&dc_dz.mult_scalar(epsilon));
         }
     }
 }

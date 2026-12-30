@@ -8,30 +8,66 @@ use crate::operations::Rand;
 use crate::operations::activation::square;
 
 fn main() {
-    let input: Vec<f64> = vec![1.0, 0.0];
     let mut pairs: Vec<(Matrix, Matrix)> = Vec::new();
-    let network = Network::new(populate());
+    let mut network = Network::new(populate());
+    let data = xor_data();
     let epochs = 10000;
-    let input_layer = Matrix::from_vector(2, 1, input);
-
-    let answer_vector: Vec<f64> = vec![1.0];
-    let answer = Matrix::from_vector(1, 1, answer_vector);
+    let learning_rate = 0.5;
 
     for i in 0..epochs {
-        let out = network.forward_propagate(input_layer.clone(), &mut pairs);
-        let loss = get_loss(&answer, &out);
-        println!("On pass {}", (i + 1));
-        println!("Guessed : ");
-        out.display();
-        println!("Current Loss : {}", loss);
+        let mut total_loss = 0.0;
+
+        for (input, answer) in &data {
+            let out = network.forward_propagate(input.clone(), &mut pairs);
+            total_loss += get_loss(answer, &out);
+            network.backward_propate(&mut pairs, answer, &out, learning_rate);
+        }
+
+        if (i + 1) % 1000 == 0 {
+            println!(
+                "On pass {}, Average Loss : {:.6}",
+                i + 1,
+                total_loss / data.len() as f64
+            );
+        }
     }
+
+    println!("\nResults :");
+    for (input, answer) in &data {
+        let out = network.forward_propagate(input.clone(), &mut pairs);
+        println!(
+            "{} XOR {} -> guessed {:.4}, expected {}",
+            input.get(0, 0),
+            input.get(1, 0),
+            out.get(0, 0),
+            answer.get(0, 0)
+        );
+    }
+}
+
+/// The four XOR cases as (input, answer) pairs
+fn xor_data() -> Vec<(Matrix, Matrix)> {
+    let cases = [
+        ([0.0, 0.0], 0.0),
+        ([0.0, 1.0], 1.0),
+        ([1.0, 0.0], 1.0),
+        ([1.0, 1.0], 0.0),
+    ];
+
+    let mut data: Vec<(Matrix, Matrix)> = Vec::new();
+    for (input, answer) in cases {
+        data.push((
+            Matrix::from_vector(2, 1, input.to_vec()),
+            Matrix::from_vector(1, 1, vec![answer]),
+        ));
+    }
+
+    data
 }
 
 fn get_loss(target: &Matrix, output: &Matrix) -> f64 {
     let error = output.subtract(target);
-    error.map(square);
-
-    error.sum()
+    error.map(square).sum()
 }
 
 fn populate() -> Vec<Layer> {
