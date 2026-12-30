@@ -27,9 +27,11 @@ impl Rand {
         (self.rand_u64() >> 11) as f64 / (1u64 << 53) as f64
     }
 
+    #[allow(dead_code)]
     pub fn next_f64_signed(&mut self) -> f64 {
         2.0 * self.next_f64() - 1.0
     }
+
     pub fn rand_u64(&mut self) -> u64 {
         self.seed ^= self.seed << 13;
         self.seed ^= self.seed >> 7;

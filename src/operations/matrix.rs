@@ -27,8 +27,7 @@ impl Matrix {
     }
 
     pub fn get(&self, row: usize, col: usize) -> f64 {
-        let element = self.elements[row * self.cols + col];
-        element
+        self.elements[row * self.cols + col]
     }
 
     /// Sums the elements of the matrix that made the call
@@ -100,14 +99,14 @@ impl Matrix {
         let cols = matrix2.cols;
 
         for i in 0..matrix2.cols {
-            let mut col = &mut vec![0.0; matrix2.rows];
+            let col = &mut vec![0.0; matrix2.rows];
 
             for k in 0..matrix2.rows {
                 col[k] = matrix2.get(k, i);
             }
 
             for j in 0..self.rows {
-                let mut row = &self.elements[j * self.cols..(j + 1) * self.cols];
+                let row = &self.elements[j * self.cols..(j + 1) * self.cols];
 
                 let element = Matrix::dot(row, col);
 
@@ -152,6 +151,7 @@ impl Matrix {
         dot
     }
 
+    #[allow(dead_code)]
     pub fn display(&self) {
         for i in (0..self.elements.len()).step_by(self.cols) {
             let row = &self.elements[i..(i + self.cols)];
@@ -177,6 +177,7 @@ impl Matrix {
     }
 
     /// Transpose in place. Caller is modified.
+    #[allow(dead_code)]
     pub fn transpose(&mut self) {
         let mut new_elements = vec![0.0; self.rows * self.cols];
 

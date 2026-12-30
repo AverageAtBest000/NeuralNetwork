@@ -46,6 +46,7 @@ fn main() {
 }
 
 /// The four XOR cases as (input, answer) pairs
+#[allow(dead_code)]
 fn xor_data() -> Vec<(Matrix, Matrix)> {
     let cases = [
         ([0.0, 0.0], 0.0),

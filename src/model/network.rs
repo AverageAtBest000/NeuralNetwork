@@ -1,4 +1,4 @@
-use crate::model::layer::{self, Layer};
+use crate::model::layer::Layer;
 use crate::operations::matrix::Matrix;
 use crate::operations::sigmoid_derrivative;
 
@@ -29,7 +29,7 @@ impl Network {
 
     pub fn backward_propate(
         &mut self,
-        pairs: &mut Vec<(Matrix, Matrix)>,
+        pairs: &mut [(Matrix, Matrix)],
         answers: &Matrix,
         out: &Matrix,
         epsilon: f64,
