@@ -2,8 +2,8 @@ use crate::operations::activation::sigmoid;
 use crate::operations::matrix::Matrix;
 
 pub struct Layer {
-    weights: Matrix,
-    biases: Matrix,
+    pub weights: Matrix,
+    pub biases: Matrix,
 }
 
 impl Layer {

@@ -31,6 +31,16 @@ impl Matrix {
         element
     }
 
+    /// Sums the elements of the matrix that made the call
+    pub fn sum(&self) -> f64 {
+        let mut sum: f64 = 0.0;
+        for num in &self.elements {
+            sum += num;
+        }
+        sum
+    }
+
+    /// Adds matrices elelment-wise
     pub fn add(&self, matrix2: &Self) -> Matrix {
         assert_eq!(self.rows, matrix2.rows);
         assert_eq!(self.cols, matrix2.cols);
@@ -48,6 +58,7 @@ impl Matrix {
         }
     }
 
+    /// Subtracts matrices elelment-wise
     pub fn subtract(&self, matrix2: &Self) -> Matrix {
         assert_eq!(self.rows, matrix2.rows);
         assert_eq!(self.cols, matrix2.cols);
@@ -65,6 +76,7 @@ impl Matrix {
         }
     }
 
+    /// Scalar multiplication
     pub fn mult_scalar(&self, scalar: f64) -> Matrix {
         let mut new_elements = vec![0.0; self.elements.len()];
 
@@ -79,6 +91,7 @@ impl Matrix {
         }
     }
 
+    /// Matrix multiplication
     pub fn multiply(&self, matrix2: &Self) -> Matrix {
         assert_eq!(self.cols, matrix2.rows);
 
@@ -146,6 +159,7 @@ impl Matrix {
         }
     }
 
+    /// Returns transposed copy. Caller is not modified.
     pub fn transpose_2(matrix: &Self) -> Matrix {
         let mut new_elements = vec![0.0; matrix.rows * matrix.cols];
 
@@ -162,6 +176,7 @@ impl Matrix {
         }
     }
 
+    /// Transpose in place. Caller is modified.
     pub fn transpose(&mut self) {
         let mut new_elements = vec![0.0; self.rows * self.cols];
 

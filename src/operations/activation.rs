@@ -5,3 +5,7 @@ pub fn sigmoid(x: f64) -> f64 {
 pub fn sigmoid_derrivative(z: f64) -> f64 {
     z * (1.0 - z)
 }
+
+pub fn square(x: f64) -> f64 {
+    x * x
+}
