@@ -10,7 +10,7 @@ use crate::operations::activation::square;
 fn main() {
     let mut pairs: Vec<(Matrix, Matrix)> = Vec::new();
     let mut network = Network::new(populate());
-    let data = xor_data();
+    let data = nand_data();
     let epochs = 10000;
     let learning_rate = 0.5;
 
@@ -23,7 +23,7 @@ fn main() {
             network.backward_propate(&mut pairs, answer, &out, learning_rate);
         }
 
-        if (i + 1) % 1000 == 0 {
+        if (i + 1) % 100 == 0 {
             println!(
                 "On pass {}, Average Loss : {:.6}",
                 i + 1,
@@ -36,7 +36,7 @@ fn main() {
     for (input, answer) in &data {
         let out = network.forward_propagate(input.clone(), &mut pairs);
         println!(
-            "{} XOR {} -> guessed {:.4}, expected {}",
+            "{} NAND {} -> guessed {:.4}, expected {}",
             input.get(0, 0),
             input.get(1, 0),
             out.get(0, 0),
@@ -49,6 +49,26 @@ fn main() {
 fn xor_data() -> Vec<(Matrix, Matrix)> {
     let cases = [
         ([0.0, 0.0], 0.0),
+        ([0.0, 1.0], 1.0),
+        ([1.0, 0.0], 1.0),
+        ([1.0, 1.0], 0.0),
+    ];
+
+    let mut data: Vec<(Matrix, Matrix)> = Vec::new();
+    for (input, answer) in cases {
+        data.push((
+            Matrix::from_vector(2, 1, input.to_vec()),
+            Matrix::from_vector(1, 1, vec![answer]),
+        ));
+    }
+
+    data
+}
+
+/// The four NAND cases as (input, answer) pairs
+fn nand_data() -> Vec<(Matrix, Matrix)> {
+    let cases = [
+        ([0.0, 0.0], 1.0),
         ([0.0, 1.0], 1.0),
         ([1.0, 0.0], 1.0),
         ([1.0, 1.0], 0.0),
